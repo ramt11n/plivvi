@@ -2,7 +2,9 @@
   "home": {
     "path": "/",
     "title": "Plivvi — Free PDF Tools, File Converter & Notebooks",
-    "description": "Convert PDF, JPG, PNG, WebP, HEIC and SVG locally. Read, scan, merge, sign and edit documents with free open-source tools and notebooks. No required account."
+    "description": "Plivvi is a free, open-source PDF editor, file converter, and digital notebook. Merge PDFs, convert images, and scan pages directly in your browser.",
+    "intro": "Plivvi is a free, open-source workspace for PDFs, file conversion, and digital notes. Your files are processed right in your browser.",
+    "updated": "2026-11-26"
   },
   "tools": {
     "path": "/tools/",

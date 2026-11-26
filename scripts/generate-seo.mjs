@@ -6,7 +6,6 @@ import { tools } from '../src/lib/catalog.ts';
 import { structuredData } from '../src/seo/schema.ts';
 const sitePages = JSON.parse(await readFile('src/seo/site-pages.json', 'utf8'));
 const guides = JSON.parse(await readFile('src/seo/guides.json', 'utf8'));
-const modified = '2026-11-17';
 const manifest = [];
 const features = JSON.parse(await readFile('src/seo/features.json', 'utf8'));
 const brand = JSON.parse(await readFile('src/brand.json', 'utf8'));
@@ -72,7 +71,9 @@ async function page(route, title, description, body, ld = {}, index = true) {
     routes.push(route);
     manifest.push({
       url,
-      lastModified: modified,
+      lastModified:
+        main?.updated ??
+        Object.values(guides).find((guide) => route === '/guides/' + guide.slug + '/')?.updated,
       hash: createHash('sha256')
         .update(identity(title + description + body))
         .digest('hex'),
@@ -110,7 +111,7 @@ await page(
   '/',
   '{brand} — Free PDF Tools, Editor & Digital Notebooks',
   'Free PDF reader, scanner, editor, converter, OCR, merge, split, and document tools. Open source and vibe coded by Ramtin Neshatvar.',
-  `<span class="eyebrow">FREE. OPEN SOURCE. VIBE CODED.</span><h1>Your docs. Your next move.</h1><p>Read, annotate, scan, sign, merge, split, and convert documents on your device. Camera capture and sign-in are optional. Every document feature is free.</p><a href="/pdf-reader/">Open the PDF reader & editor</a><h2>A tool for every little task.</h2><div class="seo-tools">${links}</div><h2>Practical guides for your next task</h2><p><a href="/guides/">Private PDF workflows, iPhone scanning, Apple Pencil notes and multilingual OCR</a></p><h2>Your files. Your choice.</h2><p>Documents are processed in your browser. Save outputs locally, download a copy, or choose an optional cloud connection. Loaded tools can be cached for offline use.</p>`,
+  `<span class="eyebrow">FREE. OPEN SOURCE. VIBE CODED.</span><h1>Your docs. Your next move.</h1><p>${esc(sitePages.home.intro)}</p><nav aria-label="Start with Plivvi"><a href="/pdf-reader/">Read and edit a PDF</a> · <a href="/merge-pdf/">Merge PDFs</a> · <a href="/file-converter/">Convert a file</a> · <a href="/notebooks/">Start a digital notebook</a></nav><h2>A tool for every little task.</h2><div class="seo-tools">${links}</div><h2>Practical guides for your next task</h2><p><a href="/guides/">Private PDF workflows, iPhone scanning, Apple Pencil notes and multilingual OCR</a></p><h2>Your files. Your choice.</h2><p>Documents are processed in your browser. Save outputs locally, download a copy, or choose an optional cloud connection. Loaded tools can be cached for offline use.</p>`,
   appSchema,
 );
 await page(
@@ -265,7 +266,8 @@ const urlset = (entries) =>
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
   entries
     .map(
-      (entry) => `<url><loc>${esc(entry.url)}</loc><lastmod>${entry.lastModified}</lastmod></url>`,
+      (entry) =>
+        `<url><loc>${esc(entry.url)}</loc>${entry.lastModified ? `<lastmod>${esc(entry.lastModified)}</lastmod>` : ''}</url>`,
     )
     .join('') +
   '</urlset>';
@@ -293,8 +295,7 @@ await writeFile(
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.keys(groups)
       .map(
-        (name) =>
-          `<sitemap><loc>${origin}/sitemaps/${name}.xml</loc><lastmod>${modified}</lastmod></sitemap>`,
+        (name) => `<sitemap><loc>${esc(origin)}/sitemaps/${name}.xml</loc></sitemap>`,
       )
       .join('') +
     '</sitemapindex>',

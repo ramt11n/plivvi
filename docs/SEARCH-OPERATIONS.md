@@ -10,7 +10,7 @@ Set `VITE_SITE_URL` to the final HTTPS origin. Keep one canonical host. The GitH
 
 ## Sitemap and favicon
 
-Submit `https://plivvi.pages.dev/sitemap-index.xml` in Search Console. It references `/sitemaps/pages.xml`, `/sitemaps/tools.xml` and `/sitemaps/guides.xml`. The legacy `/sitemap.xml` continues to contain all public routes. XML responses have explicit MIME headers. Robots references the index. Update the content modification date in `scripts/generate-seo.mjs` when public text materially changes; do not set fresh dates merely to influence crawlers.
+Submit `https://plivvi.pages.dev/sitemap-index.xml` in Search Console. It references `/sitemaps/pages.xml`, `/sitemaps/tools.xml` and `/sitemaps/guides.xml`. `/sitemap.xml` also lists all public routes in one file. XML responses have explicit MIME headers. Robots references the index. Use the page's actual update date in its SEO content data when known. Pages without a recorded date omit the optional sitemap date.
 
 The stable `/favicon.ico` and `/favicon-96.png` are simple face marks for small search/browser surfaces. Install icons use the original head-and-shoulders character with the actual Sora wordmark. Their manifest query versions change with releases. Browsers and search engines control how quickly cached icons update.
 

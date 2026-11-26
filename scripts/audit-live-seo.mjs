@@ -12,6 +12,7 @@ const get = async (path) => {
   return {
     status: response.status,
     type: response.headers.get('content-type') || '',
+    robots: response.headers.get('x-robots-tag') || '',
     text: await response.text(),
     url: response.url,
   };
@@ -59,6 +60,8 @@ async function worker() {
       const description = page.text.match(/<meta name="description" content="([^"]+)"/)?.[1];
       const canonical = page.text.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       expect(page.status === 200, url + ': HTTP ' + page.status);
+      expect(page.url === url, url + ': sitemap URL redirects to ' + page.url);
+      expect(!/\b(noindex|none)\b/i.test(page.robots), url + ': blocked by X-Robots-Tag');
       expect(page.type.includes('text/html'), url + ': wrong MIME');
       expect(!!title && !titles.has(title), url + ': missing or duplicate title');
       titles.add(title);

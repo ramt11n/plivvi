@@ -50,6 +50,7 @@ import Brand from './components/Brand';
 import FeatureShowcase from './components/FeatureShowcase';
 import Guides from './components/Guides';
 import { brand } from './integrations/config';
+import sitePages from './seo/site-pages.json';
 import { PublicPage, SiteFooter, SponsorPlacement, ToolLanding } from './components/PublicPages';
 import {
   currentRoute,
@@ -769,10 +770,7 @@ export default function App() {
                     <br />
                     <span>Your next move.</span>
                   </h1>
-                  <p>
-                    Read, scan, sign, and put your pages in order.
-                    <br className="desktop-break" /> A useful workspace that stays on your device.
-                  </p>
+                  <p>{sitePages.home.intro}</p>
                   <div className="workbench-actions">
                     <button className="button primary" onClick={() => upload.current?.click()}>
                       <Plus size={19} />
