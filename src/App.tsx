@@ -1654,7 +1654,7 @@ export default function App() {
                   TypeScript, MuPDF, pdf-lib and Tesseract.js.
                 </p>
                 <p className="small muted">
-                  Independent software, not affiliated with CamScanner or iLovePDF. Vibe coded by
+                  Independent software, not affiliated with CamScanner or iLovePDF. Made by
                   Ramtin Neshatvar. MuPDF and this app are distributed under AGPL-3.0-or-later.
                 </p>
                 <div className="about-links">

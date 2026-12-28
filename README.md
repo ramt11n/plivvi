@@ -1,6 +1,6 @@
 # Plivvi
 
-**Free. Open source. Proudly vibe coded.** A responsive, installable PDF workshop made by [Ramtin Neshatvar](https://github.com/ramt11n).
+**Free. Open source.** A responsive, installable PDF workshop made by [Ramtin Neshatvar](https://github.com/ramt11n).
 
 [Open the workshop](https://plivvi.pages.dev) · [Project home](https://ramt11n.github.io/plivvi/) · [Contribute](CONTRIBUTING.md) · [Support the maker](https://plivvi.pages.dev/support/) · [AGPL-3.0-or-later](LICENSE)
 

@@ -76,7 +76,7 @@ export function SiteFooter() {
           <p>
             A little less paperwork.
             <br />
-            Free tools. Open source. Vibe coded.
+            Free tools. Open source.
           </p>
         </div>
         <div>
@@ -114,7 +114,7 @@ export function SiteFooter() {
         <div>
           <h3>Good to know</h3>
           <InternalLink href="/contact/">Contact &amp; collaboration</InternalLink>
-          <InternalLink href="/about/">About & vibe coding</InternalLink>
+          <InternalLink href="/about/">About Plivvi</InternalLink>
           <InternalLink href="/privacy/">Privacy</InternalLink>
           <a href="/LICENSE.txt" target="_blank" rel="noreferrer">
             Open-source license
@@ -292,19 +292,17 @@ export function PublicPage({ view }: { view: string }) {
         <span className="eyebrow">SMALL PROJECT. USEFUL PURPOSE.</span>
         <h1>Paperwork deserves a friendlier place.</h1>
         <p className="public-lead">
-          {brand.name} is free, open-source, and proudly vibe coded—made by Ramtin Neshatvar with
-          AI-assisted development, practical testing, and room for community improvements.
+          Ramtin Neshatvar built {brand.name} as a free, open-source workspace for documents and
+          digital notebooks.
         </p>
         <section>
           <span className="public-icon">
             <Sparkles />
           </span>
-          <h2>Vibe coded, with the work in the open.</h2>
+          <h2>Explore the source code.</h2>
           <p>
-            AI helps write and refine the software. The source is available to inspect, improve, and
-            run yourself under AGPL-3.0-or-later. The project documents its tests, limitations, and
-            third-party dependencies. Vibe coding is part of how it is made, not a promise that
-            software is flawless.
+            You can inspect, improve, and run the source yourself under AGPL-3.0-or-later. The
+            project documents its tests, limitations, and third-party dependencies.
           </p>
           <a className="button secondary" href={repoUrl || sourceUrl}>
             {repoUrl ? 'Explore the repository' : 'Download the application source'}

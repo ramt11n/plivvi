@@ -24,7 +24,7 @@ const schema = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 const nav =
   '<nav aria-label="Main navigation"><a href="/">{brand}.</a><a href="/pdf-reader/">PDF reader</a><a href="/tools/">All tools</a><a href="/notebooks/">Free notebooks</a><a href="/guides/">Practical guides</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/contact/">Contact</a></nav>';
 const footer =
-  '<footer><p>Free. Open source. Vibe coded. Made by <a href="https://github.com/ramt11n">Ramtin Neshatvar</a>.</p><a href="/privacy/">Privacy</a> · <a href="/source.zip">Application source</a> · <a href="mailto:plivvi.pages@gmail.com">Contact & sponsorship</a></footer>';
+  '<footer><p>Free. Open source. Made by <a href="https://github.com/ramt11n">Ramtin Neshatvar</a>.</p><a href="/privacy/">Privacy</a> · <a href="/source.zip">Application source</a> · <a href="mailto:plivvi.pages@gmail.com">Contact & sponsorship</a></footer>';
 const routes = [];
 async function page(route, title, description, body, ld = {}, index = true) {
   const main = Object.values(sitePages).find((item) => item.path === route);
@@ -105,13 +105,13 @@ const appSchema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   author: { '@type': 'Person', name: 'Ramtin Neshatvar', url: 'https://github.com/ramt11n' },
   license: origin + '/LICENSE.txt',
-  description: 'Free, open-source, vibe-coded PDF tools with browser-local document processing.',
+  description: 'Free, open-source PDF tools with browser-local document processing.',
 };
 await page(
   '/',
   '{brand} — Free PDF Tools, Editor & Digital Notebooks',
-  'Free PDF reader, scanner, editor, converter, OCR, merge, split, and document tools. Open source and vibe coded by Ramtin Neshatvar.',
-  `<span class="eyebrow">FREE. OPEN SOURCE. VIBE CODED.</span><h1>Your docs. Your next move.</h1><p>${esc(sitePages.home.intro)}</p><nav aria-label="Start with Plivvi"><a href="/pdf-reader/">Read and edit a PDF</a> · <a href="/merge-pdf/">Merge PDFs</a> · <a href="/file-converter/">Convert a file</a> · <a href="/notebooks/">Start a digital notebook</a></nav><h2>A tool for every little task.</h2><div class="seo-tools">${links}</div><h2>Practical guides for your next task</h2><p><a href="/guides/">Private PDF workflows, iPhone scanning, Apple Pencil notes and multilingual OCR</a></p><h2>Your files. Your choice.</h2><p>Documents are processed in your browser. Save outputs locally, download a copy, or choose an optional cloud connection. Loaded tools can be cached for offline use.</p>`,
+  'Free PDF reader, scanner, editor, converter, OCR, merge, split, and document tools. Open source. Made by Ramtin Neshatvar.',
+  `<span class="eyebrow">FREE. OPEN SOURCE.</span><h1>Your docs. Your next move.</h1><p>${esc(sitePages.home.intro)}</p><nav aria-label="Start with Plivvi"><a href="/pdf-reader/">Read and edit a PDF</a> · <a href="/merge-pdf/">Merge PDFs</a> · <a href="/file-converter/">Convert a file</a> · <a href="/notebooks/">Start a digital notebook</a></nav><h2>A tool for every little task.</h2><div class="seo-tools">${links}</div><h2>Practical guides for your next task</h2><p><a href="/guides/">Private PDF workflows, iPhone scanning, Apple Pencil notes and multilingual OCR</a></p><h2>Your files. Your choice.</h2><p>Documents are processed in your browser. Save outputs locally, download a copy, or choose an optional cloud connection. Loaded tools can be cached for offline use.</p>`,
   appSchema,
 );
 await page(
@@ -197,9 +197,9 @@ for (const tool of [
 }
 const pages = {
   about: [
-    'About {brand} — Open Source & Vibe Coded',
+    'About {brand} — Free and Open Source',
     'Meet {brand}, a free and open-source PDF toolkit made by Ramtin Neshatvar.',
-    '<h1>Paperwork deserves a friendlier place.</h1><p>{brand} is free, open-source, and proudly vibe coded. Ramtin Neshatvar uses AI-assisted development, practical tests, and open community contributions to build useful everyday document tools.</p><h2>Source available. Features free.</h2><p>The app is distributed under AGPL-3.0-or-later. You can inspect, improve, and run the source yourself. Known limits and build instructions are documented with the project.</p><h2>Meet the maker</h2><p><a href="https://github.com/ramt11n">Ramtin Neshatvar on GitHub</a> · <a href="https://linkedin.com/in/ramtin-neshatvar-185534263">LinkedIn</a> · <a href="https://ramtin-neshatvar-cv.asa-adv-agency2.chatgpt.site">CV</a></p>',
+    '<h1>Paperwork deserves a friendlier place.</h1><p>Ramtin Neshatvar built {brand} as a free, open-source workspace for documents and digital notebooks.</p><h2>Source available. Features free.</h2><p>The app is distributed under AGPL-3.0-or-later. You can inspect, improve, and run the source yourself. Known limits and build instructions are documented with the project.</p><h2>Meet the maker</h2><p><a href="https://github.com/ramt11n">Ramtin Neshatvar on GitHub</a> · <a href="https://linkedin.com/in/ramtin-neshatvar-185534263">LinkedIn</a> · <a href="https://ramtin-neshatvar-cv.asa-adv-agency2.chatgpt.site">CV</a></p>',
   ],
   privacy: [
     'Privacy — {brand}',
